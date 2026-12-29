@@ -37,15 +37,55 @@ typeof document<"u"&&(window.process={...window.process,env:{...window.process?.
   }
 })();
 
-/* 8. Remove Framer custom cursor hosts if injected at runtime */
+/* 8. Remove ALL Framer custom dot-circle cursor hosts & attributes at runtime */
 (function(){
+  var CURSOR_SELECTOR = [
+    "#__framer-cursors-host",
+    "#framer-cursors-host",
+    "[id*='cursor-host']",
+    "[id*='cursors-host']",
+    "[data-framer-cursors-host]",
+    "[data-framer-cursor-host]",
+    "[data-framer-component-type='CustomCursor']",
+    "[data-framer-name='Cursor']",
+    "[data-framer-name='Custom Cursor']",
+    ".framer-lib-cursors-host",
+    "[class*='cursors-host']",
+    "[class*='cursor-follower']"
+  ].join(", ");
+
   function removeCustomCursor(){
-    document.querySelectorAll("#__framer-cursors-host, [data-framer-cursors-host], [data-framer-cursor-host], [data-framer-name=\"Cursor\"]").forEach(function(n){ n.remove(); });
+    // 1. Remove known Framer cursor hosts
+    document.querySelectorAll(CURSOR_SELECTOR).forEach(function(n){ n.remove(); });
+    // 2. Remove cursor-hiding class & data-framer-cursor triggers
     document.querySelectorAll(".framer-cursor-none").forEach(function(n){ n.classList.remove("framer-cursor-none"); });
+    document.querySelectorAll("[data-framer-cursor]").forEach(function(n){ n.removeAttribute("data-framer-cursor"); });
+    // 3. Remove any fixed pointer-events:none portal directly on body (Framer's ring/dot cursor overlay)
+    if (document.body) {
+      var kids = document.body.children;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var el = kids[i];
+        if (el.id === "cf-site-chrome" || el.id === "main" || el.id === "__framer-badge-container") continue;
+        if (el.tagName !== "DIV") continue;
+        var st = el.getAttribute("style") || "";
+        var cs = window.getComputedStyle(el);
+        var isOverlay = (cs.position === "fixed" && cs.pointerEvents === "none" && parseInt(cs.zIndex, 10) >= 100000);
+        if (isOverlay || (st.indexOf("pointer-events: none") !== -1 && st.indexOf("position: fixed") !== -1 && st.indexOf("z-index") !== -1)) {
+          el.style.display = "none";
+          el.style.visibility = "hidden";
+          el.style.opacity = "0";
+        }
+      }
+    }
   }
   removeCustomCursor();
   if (typeof MutationObserver !== "undefined" && document.body) {
-    new MutationObserver(removeCustomCursor).observe(document.body, { childList: true, subtree: false, attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(removeCustomCursor).observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "data-framer-cursor"]
+    });
   }
 })();
 

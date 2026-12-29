@@ -1,0 +1,304 @@
+/* ==========================================================================
+   ClippFlow — Top Announcement Bar & Modern Glassmorphic Navbar
+   Scoped to #cf-site-chrome so it never conflicts with Framer classes.
+   ========================================================================== */
+
+:root {
+  --cf-bar-h: 40px;
+  --cf-nav-h: 72px;
+}
+
+/* Hide legacy Framer header without removing it from the React hydration tree */
+[data-framer-name="Header"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#cf-site-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: transform 0.25s ease;
+}
+
+#cf-site-chrome *,
+#cf-site-chrome *::before,
+#cf-site-chrome *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Top Announcement Bar ---------- */
+.cf-announce {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--cf-bar-h);
+  padding: 7px 44px 7px 16px;
+  background: linear-gradient(90deg, #07291f 0%, #0d3d2e 50%, #07291f 100%);
+  border-bottom: 1px solid rgba(0, 255, 178, 0.24);
+  color: #f4fffb;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.cf-announce.is-dismissed {
+  display: none;
+}
+
+.cf-announce-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--token-fEFfBUW5P, #00ffb2);
+  color: #0b0b0c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.cf-announce-link {
+  color: var(--token-fEFfBUW5P, #00ffb2);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(0, 255, 178, 0.45);
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.cf-announce-link:hover {
+  opacity: 0.85;
+  border-bottom-color: var(--token-fEFfBUW5P, #00ffb2);
+}
+
+.cf-announce-close {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cf-announce-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* ---------- Modern Navbar ---------- */
+.cf-navbar {
+  height: var(--cf-nav-h);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 14, 14, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#cf-site-chrome.is-scrolled .cf-navbar {
+  background: rgba(12, 12, 13, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+
+.cf-nav-inner {
+  width: 100%;
+  max-width: 1320px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cf-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  flex-shrink: 0;
+}
+
+.cf-nav-logo-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #00ffb2 0%, #00b880 100%);
+  color: #0e0e0e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 18px rgba(0, 255, 178, 0.28);
+}
+
+.cf-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.cf-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.74);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.cf-nav-links a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cf-nav-links a.is-current {
+  color: #ffffff;
+  background: rgba(0, 255, 178, 0.12);
+}
+
+.cf-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cf-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--token-fEFfBUW5P, #00ffb2);
+  color: #0e0e0e;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.cf-nav-cta:hover {
+  background: #2bffbe;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(0, 255, 178, 0.28);
+}
+
+.cf-nav-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer !important;
+}
+
+/* Mobile drawer */
+.cf-mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 20px 22px;
+  background: rgba(12, 12, 13, 0.98);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.cf-mobile-menu.is-open {
+  display: flex;
+}
+
+.cf-mobile-menu a {
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.cf-mobile-menu a:hover,
+.cf-mobile-menu a.is-current {
+  background: rgba(0, 255, 178, 0.1);
+  border-color: rgba(0, 255, 178, 0.28);
+  color: #ffffff;
+}
+
+.cf-mobile-menu .cf-mobile-cta {
+  margin-top: 8px;
+  justify-content: center;
+  text-align: center;
+  background: var(--token-fEFfBUW5P, #00ffb2);
+  color: #0e0e0e;
+  font-weight: 600;
+}
+
+/* Push page top slightly so fixed announcement bar + navbar don't cover hero top */
+body.cf-has-chrome {
+  padding-top: var(--cf-chrome-offset, 40px) !important;
+}
+
+@media (max-width: 991px) {
+  .cf-nav-links,
+  .cf-nav-cta {
+    display: none;
+  }
+
+  .cf-nav-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .cf-announce {
+    font-size: 12px;
+    padding: 7px 38px 7px 12px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .cf-navbar {
+    padding: 0 16px;
+  }
+}

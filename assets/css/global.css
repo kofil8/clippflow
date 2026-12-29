@@ -16,11 +16,27 @@ html.lenis,html.lenis body{height:auto}
   pointer-events: none !important;
 }
 
-/* Restore standard system cursor and disable custom cursor followers */
-html, body, #main { cursor: auto !important; }
-a, button, [role="button"], [tabindex="0"], [data-nested-link] { cursor: pointer !important; }
+/* Restore standard system cursor and disable ALL custom dot-circle cursor followers */
+html, body, #main, * { cursor: auto !important; }
+a, a *, button, button *, [role="button"], [tabindex="0"], [data-nested-link], .cf-sg-cta, .cf-nav-cta { cursor: pointer !important; }
+input[type="text"], input[type="email"], input[type="search"], textarea, select { cursor: text !important; }
+select { cursor: pointer !important; }
+[data-ba-frame], [data-ba-handle] { cursor: ew-resize !important; }
 .framer-cursor-none, .framer-cursor-none * { cursor: auto !important; }
-#__framer-cursors-host, [data-framer-cursors-host], [data-framer-cursor-host], [data-framer-name="Cursor"] {
+#__framer-cursors-host,
+#framer-cursors-host,
+[id*="cursor-host"],
+[id*="cursors-host"],
+[data-framer-cursors-host],
+[data-framer-cursor-host],
+[data-framer-component-type="CustomCursor"],
+[data-framer-name="Cursor"],
+[data-framer-name="Custom Cursor"],
+[data-framer-name*="cursor" i],
+.framer-lib-cursors-host,
+[class*="cursors-host"],
+[class*="cursor-follower"],
+body > div[style*="pointer-events: none"][style*="position: fixed"][style*="z-index"]:not(#cf-site-chrome) {
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;

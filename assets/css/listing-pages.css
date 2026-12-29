@@ -1,0 +1,375 @@
+/* ==========================================================================
+   ClippFlow — Pricing, Projects & Blogs Listing Pages
+   Replaces Framer's broken 404 fallback shell on pricing.html, projects.html,
+   and blogs.html with crisp, responsive ClippFlow pages.
+   ========================================================================== */
+
+body.cf-listing-page #main {
+  display: none !important;
+}
+
+#cf-listing-section {
+  position: relative;
+  width: 100%;
+  background: var(--token-cxSUGtM6n, #0e0e0e);
+  color: var(--token-l8bKs6kYm, #ffffff);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  padding: 156px 24px 120px;
+  box-sizing: border-box;
+}
+
+#cf-listing-section *,
+#cf-listing-section *::before,
+#cf-listing-section *::after {
+  box-sizing: border-box;
+}
+
+.cf-lp-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.cf-lp-header {
+  max-width: 680px;
+  margin-bottom: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cf-lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  font-weight: 500;
+  color: #fbfbfb;
+}
+
+.cf-lp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--token-fEFfBUW5P, #00ffb2);
+  box-shadow: 0 0 10px rgba(0, 255, 178, 0.7);
+}
+
+.cf-lp-title {
+  margin: 0;
+  font-size: clamp(34px, 4.2vw, 56px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.cf-lp-title span {
+  color: var(--token-Z67upE6mS, #828283);
+}
+
+.cf-lp-sub {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--token-Z67upE6mS, #9a9a9d);
+}
+
+/* ---------- Pricing Grid & Table ---------- */
+.cf-pr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 56px;
+}
+
+.cf-pr-card {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(26, 26, 29, 0.78) 0%, rgba(15, 15, 16, 0.96) 100%);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cf-pr-card--featured {
+  border-color: rgba(0, 255, 178, 0.42);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.cf-pr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cf-pr-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.cf-pr-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 255, 178, 0.14);
+  color: var(--token-fEFfBUW5P, #00ffb2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cf-pr-price {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.cf-pr-price small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--token-Z67upE6mS, #828283);
+}
+
+.cf-pr-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--token-Z67upE6mS, #9a9a9d);
+}
+
+.cf-pr-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.cf-pr-features li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.cf-pr-features svg {
+  color: var(--token-fEFfBUW5P, #00ffb2);
+  flex-shrink: 0;
+}
+
+.cf-pr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cf-pr-btn:hover {
+  border-color: var(--token-fEFfBUW5P, #00ffb2);
+  color: var(--token-fEFfBUW5P, #00ffb2);
+}
+
+.cf-pr-btn--primary {
+  background: var(--token-fEFfBUW5P, #00ffb2);
+  border-color: var(--token-fEFfBUW5P, #00ffb2);
+  color: #0e0e0e;
+}
+
+.cf-pr-btn--primary:hover {
+  background: #2bffbe;
+  color: #0e0e0e;
+  transform: translateY(-1px);
+}
+
+.cf-pr-table-wrap {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(20, 20, 23, 0.85);
+  overflow: hidden;
+}
+
+.cf-pr-table-head {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cf-pr-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cf-pr-row:last-child {
+  border-bottom: 0;
+}
+
+.cf-pr-row-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.cf-pr-row-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--token-fEFfBUW5P, #00ffb2);
+  white-space: nowrap;
+}
+
+.cf-pr-row-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  white-space: nowrap;
+}
+
+.cf-pr-row-link:hover {
+  border-color: var(--token-fEFfBUW5P, #00ffb2);
+  color: var(--token-fEFfBUW5P, #00ffb2);
+}
+
+/* ---------- Projects & Blogs Card Grids ---------- */
+.cf-lp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.cf-lp-grid--blogs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cf-lp-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(26, 26, 29, 0.72) 0%, rgba(15, 15, 16, 0.94) 100%);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.cf-lp-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.cf-lp-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #141416;
+}
+
+.cf-lp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.cf-lp-card:hover .cf-lp-media img {
+  transform: scale(1.03);
+}
+
+.cf-lp-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.cf-lp-tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--token-fEFfBUW5P, #00ffb2);
+}
+
+.cf-lp-card-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.cf-lp-card-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--token-Z67upE6mS, #9a9a9d);
+  flex: 1;
+}
+
+.cf-lp-readmore {
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+@media (max-width: 991px) {
+  #cf-listing-section {
+    padding: 140px 16px 88px;
+  }
+
+  .cf-pr-grid,
+  .cf-lp-grid,
+  .cf-lp-grid--blogs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .cf-pr-row {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .cf-pr-row-link {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
