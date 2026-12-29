@@ -396,6 +396,11 @@
     padding: 120px 16px 28px;
   }
 
+  .cf-hero-bbox {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
   .cf-hero-btn {
     width: 100%;
     justify-content: center;

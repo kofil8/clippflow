@@ -219,9 +219,10 @@ body.cf-home-page #cf-services-gallery { padding: 54px 24px 72px; }
 #cf-hero-upgrade { padding-top: 76px; padding-bottom: 58px; }
 
 @media (max-width: 800px) {
-  .cf-home-proof { grid-template-columns: 1fr; gap: 14px; }
+  .cf-home-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .cf-home-proof div:last-child { grid-column: 1 / -1; }
   .cf-home-intro, .cf-about-team { grid-template-columns: 1fr; gap: 30px; }
-  .cf-benefit-grid, .cf-about-grid { grid-template-columns: 1fr; }
+  .cf-benefit-grid, .cf-about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cf-home-pricing { padding: 76px 16px; }
   .cf-home-pricing-heading { margin-bottom: 30px; text-align: left; }
   .cf-home-pricing-heading > p:last-child { margin-left: 0; }
@@ -240,6 +241,8 @@ body.cf-home-page #cf-services-gallery { padding: 54px 24px 72px; }
 
 @media (max-width: 560px) {
   #cf-hero-upgrade { padding-top: 96px; }
+  .cf-home-proof, .cf-benefit-grid, .cf-about-grid { grid-template-columns: 1fr; }
+  .cf-home-proof div:last-child { grid-column: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

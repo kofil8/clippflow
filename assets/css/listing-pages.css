@@ -351,14 +351,22 @@ body.cf-listing-page #main {
     padding: 140px 16px 88px;
   }
 
-  .cf-pr-grid,
+  .cf-pr-grid {
+    grid-template-columns: 1fr;
+  }
+
   .cf-lp-grid,
   .cf-lp-grid--blogs {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 560px) {
+  .cf-lp-grid,
+  .cf-lp-grid--blogs {
+    grid-template-columns: 1fr;
+  }
+
   .cf-pr-row {
     grid-template-columns: 1fr auto;
     gap: 10px;

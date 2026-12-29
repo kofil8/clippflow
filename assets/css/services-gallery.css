@@ -171,7 +171,7 @@ body.cf-services-page #cf-services-gallery {
   background: #141416;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  touch-action: pan-y;
   cursor: ew-resize !important;
 }
 
