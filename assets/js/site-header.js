@@ -1,62 +1,34 @@
-/* ==========================================================================
-   ClippFlow — Top Announcement Bar ("Get 2 Free Edits") & Modern Navbar
-   Smart route resolver:
-   - On file://, localhost, or 127.0.0.1 -> real .html paths (never 404s!)
-   - On production hosts (Vercel/Netlify/Apache) -> clean URLs (/, /services, etc.)
-   ========================================================================== */
+/* ClippFlow shared announcement bar and navigation. */
 
 (function () {
   "use strict";
 
   var NAV_ITEMS = [
-    { label: "Home", clean: "/", file: "index.html", match: ["/", "/index.html", "index.html"] },
-    { label: "Services", clean: "/services", file: "services.html", match: ["/services", "/services.html", "services.html"] },
-    { label: "About", clean: "/about", file: "about.html", match: ["/about", "/about.html", "about.html"] },
-    { label: "Pricing", clean: "/pricing", file: "pricing.html", match: ["/pricing", "/pricing.html", "pricing.html"] },
-    { label: "Projects", clean: "/projects", file: "projects.html", match: ["/projects", "/projects.html", "projects.html"] },
-    { label: "Blogs", clean: "/blogs", file: "blogs.html", match: ["/blogs", "/blogs.html", "blogs.html"] }
+    { label: "Home", clean: "/" },
+    { label: "Services", clean: "/services/" },
+    { label: "About", clean: "/about/" },
+    { label: "Pricing", clean: "/pricing/" },
+    { label: "Projects", clean: "/projects/" },
+    { label: "Editing guides", clean: "/blogs/" },
+    { label: "Contact", clean: "/contact/" }
   ];
 
-  function isLocalNoRewrite() {
-    var proto = window.location.protocol;
-    var host = (window.location.hostname || "").toLowerCase();
-    return proto === "file:" || host === "localhost" || host === "127.0.0.1" || host === "";
-  }
-
-  function getRelativePrefix() {
-    var path = window.location.pathname.replace(/\\/g, "/").toLowerCase();
-    if (path.indexOf("/blogs/") !== -1 || path.indexOf("/projects/") !== -1) {
-      return "../";
-    }
-    return "./";
-  }
-
-  function resolveHref(cleanPath, fileName, query) {
+  function resolveHref(path, query) {
     var q = query ? "?" + query : "";
-    if (isLocalNoRewrite()) {
-      return getRelativePrefix() + fileName + q;
-    }
-    return cleanPath + q;
+    return window.CF_URL(path + q);
   }
 
   function getCurrentPath() {
+    var pageRoute = document.body.getAttribute("data-cf-route");
+    if (window.location.protocol === "file:" && pageRoute) return pageRoute.toLowerCase();
     var path = window.location.pathname.replace(/\\/g, "/").toLowerCase();
     if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
     return path || "/";
   }
 
-  function getCurrentFile() {
-    var path = getCurrentPath();
-    var parts = path.split("/");
-    return parts[parts.length - 1] || "";
-  }
-
-  function isActive(item, currentPath, currentFile) {
-    if (item.match.indexOf(currentPath) !== -1) return true;
-    if (item.match.indexOf(currentFile) !== -1) return true;
-    if (item.clean === "/" && (currentPath === "/" || currentFile === "" || currentFile === "index.html")) return true;
-    if (item.clean !== "/" && currentPath.indexOf(item.clean + "/") === 0) return true;
-    return false;
+  function isActive(item, currentPath) {
+    var itemPath = item.clean.length > 1 ? item.clean.replace(/\/$/, "") : item.clean;
+    return itemPath === "/" ? currentPath === "/" : currentPath === itemPath || currentPath.indexOf(itemPath + "/") === 0;
   }
 
   function updateOffset(chrome) {
@@ -69,27 +41,27 @@
     if (document.getElementById("cf-site-chrome")) return;
 
     var currentPath = getCurrentPath();
-    var currentFile = getCurrentFile();
     var isDismissed = false;
     try {
       isDismissed = sessionStorage.getItem("cf_announce_dismissed") === "1";
     } catch (_) {}
 
     var desktopLinks = NAV_ITEMS.map(function (item) {
-      var cls = isActive(item, currentPath, currentFile) ? ' class="is-current"' : "";
-      var href = resolveHref(item.clean, item.file);
+      var active = isActive(item, currentPath);
+      var cls = active ? ' class="is-current" aria-current="page"' : "";
+      var href = resolveHref(item.clean);
       return '<li><a href="' + href + '"' + cls + ">" + item.label + "</a></li>";
     }).join("");
 
     var mobileLinks = NAV_ITEMS.map(function (item) {
-      var cls = isActive(item, currentPath, currentFile) ? ' class="is-current"' : "";
-      var href = resolveHref(item.clean, item.file);
+      var active = isActive(item, currentPath);
+      var cls = active ? ' class="is-current" aria-current="page"' : "";
+      var href = resolveHref(item.clean);
       return '<a href="' + href + '"' + cls + ">" + item.label + "</a>";
     }).join("");
 
-    var homeHref = resolveHref("/", "index.html");
-    var offerHref = resolveHref("/contact", "contact.html", "offer=2-free-edits");
-
+    var offerHref = resolveHref("/contact/", "offer=2-free-edits");
+    var homeHref = resolveHref("/");
     var header = document.createElement("div");
     header.id = "cf-site-chrome";
     header.innerHTML =
@@ -159,6 +131,12 @@
       toggle.addEventListener("click", function () {
         var open = mobileMenu.classList.toggle("is-open");
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      mobileMenu.addEventListener("click", function (event) {
+        if (event.target.closest("a")) {
+          mobileMenu.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
       });
     }
 

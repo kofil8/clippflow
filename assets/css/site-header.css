@@ -1,18 +1,8 @@
-/* ==========================================================================
-   ClippFlow — Top Announcement Bar & Modern Glassmorphic Navbar
-   Scoped to #cf-site-chrome so it never conflicts with Framer classes.
-   ========================================================================== */
+/* ClippFlow shared announcement bar and navigation. */
 
 :root {
   --cf-bar-h: 40px;
   --cf-nav-h: 72px;
-}
-
-/* Hide legacy Framer header without removing it from the React hydration tree */
-[data-framer-name="Header"] {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
 }
 
 #cf-site-chrome {

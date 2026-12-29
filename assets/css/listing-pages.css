@@ -1,8 +1,4 @@
-/* ==========================================================================
-   ClippFlow — Pricing, Projects & Blogs Listing Pages
-   Replaces Framer's broken 404 fallback shell on pricing.html, projects.html,
-   and blogs.html with crisp, responsive ClippFlow pages.
-   ========================================================================== */
+/* ClippFlow pricing, projects, and editing-guide listing pages. */
 
 body.cf-listing-page #main {
   display: none !important;

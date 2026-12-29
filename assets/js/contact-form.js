@@ -41,7 +41,7 @@
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00ffb2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
             '<polyline points="20 6 9 17 4 12"></polyline>' +
           '</svg>' +
-          '<span><strong>2 Free Edits applied!</strong> Upload up to 2 sample photos below and we will return them within 24 hours.</span>' +
+          '<span><strong>2 free test edits:</strong> Email your sample images and editing brief to request this offer.</span>' +
         '</div>'
       : "";
 
@@ -53,11 +53,11 @@
         '<div class="cf-ct-info">' +
           '<div class="cf-ct-eyebrow"><span class="cf-ct-dot" aria-hidden="true"></span><span>Contact Us</span></div>' +
           '<h1 class="cf-ct-heading">Send Us Your <span>Sample Images.</span></h1>' +
-          '<p class="cf-ct-desc">Share your editing instructions and attach sample photos. Our senior retouching team responds with a tailored quote and sample edits within 24 hours.</p>' +
+          '<p class="cf-ct-desc">Use this form to prepare your editing brief and preview sample files locally. Online submissions are not enabled; email hello@clippflow.com to send a request.</p>' +
           '<ul class="cf-ct-perks">' +
-            '<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Get <strong>2 free test edits</strong> before placing a bulk order</span></li>' +
-            '<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Supports JPG, PNG, WebP, TIFF, PSD, and RAW files</span></li>' +
-            '<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>24–48h standard delivery &amp; strict NDA confidentiality</span></li>' +
+            '<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Request <strong>2 free test edits</strong> by email before a bulk order</span></li>' +
+            '<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Local preview supports common image formats and PSD/RAW file names</span></li>' +
+            '<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Files stay in your browser; this page does not upload them</span></li>' +
           '</ul>' +
         '</div>' +
         '<div class="cf-ct-card">' +
@@ -96,7 +96,7 @@
                     '</svg>' +
                   '</div>' +
                   '<p class="cf-ct-drop-title">Drop sample images here or click to browse</p>' +
-                  '<p class="cf-ct-drop-sub">JPG, PNG, WebP, TIFF, PSD, or RAW — private &amp; confidential</p>' +
+                  '<p class="cf-ct-drop-sub">JPG, PNG, WebP, TIFF, PSD, or RAW — files are only previewed in this browser</p>' +
                 '</div>' +
                 '<div class="cf-ct-previews" id="cf-previews" aria-live="polite"></div>' +
                 '<div class="cf-ct-error" id="cf-upload-error" role="alert"></div>' +
@@ -107,7 +107,7 @@
               '</div>' +
               '<div class="cf-ct-field cf-ct-field--full">' +
                 '<button type="submit" class="cf-ct-submit">' +
-                  '<span>' + (isFreeOffer ? "Submit &amp; Claim 2 Free Edits" : "Send Request &amp; Sample Images") + '</span>' +
+                  '<span>' + (isFreeOffer ? "Review Sample Edit Request" : "Review Request") + '</span>' +
                   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
                     '<line x1="5" y1="12" x2="19" y2="12"></line>' +
                     '<polyline points="12 5 19 12 12 19"></polyline>' +
@@ -117,7 +117,6 @@
               '</div>' +
             '</div>' +
           '</form>' +
-          '<div class="cf-ct-success" id="cf-contact-success" hidden></div>' +
         '</div>' +
       '</div>';
 
@@ -131,7 +130,6 @@
     var previews = section.querySelector("#cf-previews");
     var uploadError = section.querySelector("#cf-upload-error");
     var formError = section.querySelector("#cf-form-error");
-    var successBox = section.querySelector("#cf-contact-success");
 
     var selectedFiles = [];
 
@@ -231,8 +229,6 @@
 
       var name = form.querySelector("#cf-name").value.trim();
       var email = form.querySelector("#cf-email").value.trim();
-      var serviceEl = form.querySelector("#cf-service");
-      var serviceLabel = serviceEl.options[serviceEl.selectedIndex].text;
 
       if (!name) {
         formError.textContent = "Please enter your name.";
@@ -245,31 +241,17 @@
         return;
       }
 
-      form.hidden = true;
-      successBox.hidden = false;
-      successBox.innerHTML =
-        '<h3>Request received, ' + name.replace(/[<>&"]/g, "") + '!</h3>' +
-        '<p>Service: <strong>' + serviceLabel + '</strong><br>' +
-        'Sample images attached: <strong>' + selectedFiles.length + '</strong><br>' +
-        'We will reply to <strong>' + email.replace(/[<>&"]/g, "") + '</strong> within 24 hours.</p>' +
-        '<button type="button" class="cf-ct-reset" id="cf-reset-btn">Send another request</button>';
-
-      successBox.querySelector("#cf-reset-btn").addEventListener("click", function () {
-        form.reset();
-        selectedFiles = [];
-        renderPreviews();
-        successBox.hidden = true;
-        form.hidden = false;
-      });
+      formError.textContent = "This form is not connected to a submission service. Nothing was sent; your details and files remain on this page.";
     });
   }
 
   function mount() {
     if (document.getElementById("cf-contact-section")) return;
-    document.body.classList.add("cf-contact-page");
 
     var section = buildSection();
-    document.body.appendChild(section);
+    var mountPoint = document.getElementById("cf-contact-mount");
+    if (!mountPoint) return;
+    mountPoint.appendChild(section);
     wireForm(section);
   }
 

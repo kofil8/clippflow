@@ -1,12 +1,4 @@
-/* ==========================================================================
-   ClippFlow — Contact & Free Sample Image Upload Form
-   Scoped to #cf-contact-section so it never conflicts with Framer styles.
-   ========================================================================== */
-
-/* Hide Framer's broken 404 shell on contact.html so the contact form renders cleanly */
-body.cf-contact-page #main {
-  display: none !important;
-}
+/* ClippFlow contact form and local sample-image preview. */
 
 #cf-contact-section {
   position: relative;

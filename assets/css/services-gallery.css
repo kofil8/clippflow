@@ -1,23 +1,4 @@
-/* ==========================================================================
-   ClippFlow — Vertical Interactive Services Gallery (8 Services)
-   Mounts cleanly inside [data-framer-name="Services Section"] on index.html
-   so Hero, About, Core Value, and all other sections stay 100% untouched.
-   ========================================================================== */
-
-/* On index.html, hide ONLY the legacy children of Services Section,
-   keeping the Services Section container itself at its exact top/position! */
-[data-framer-name="Services Section"] > :not(#cf-services-gallery) {
-  display: none !important;
-}
-
-[data-framer-name="Services Section"] {
-  overflow: visible !important;
-}
-
-/* On services.html, hide Framer's broken 404 shell so our full 8-service gallery renders cleanly */
-body.cf-services-page #main {
-  display: none !important;
-}
+/* ClippFlow responsive photo-editing services gallery. */
 
 #cf-services-gallery {
   position: relative;
@@ -360,8 +341,15 @@ body.cf-services-page #cf-services-gallery {
   }
 
   .cf-sg-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
+    min-width: 0;
+  }
+
+  .cf-sg-sidebar,
+  .cf-sg-cards {
+    min-width: 0;
+    width: 100%;
   }
 
   .cf-sg-sidebar {
@@ -385,6 +373,8 @@ body.cf-services-page #cf-services-gallery {
   .cf-sg-index {
     flex-direction: row;
     overflow-x: auto;
+    min-width: 0;
+    max-width: 100%;
     gap: 8px;
     padding-bottom: 4px;
     scrollbar-width: none;

@@ -1,0 +1,411 @@
+/* ==========================================================================
+   ClippFlow — Upgraded Photo-Editing Hero Section
+   Keeps dark obsidian + emerald aesthetic, replaces social-agency copy with
+   e-commerce photo editing positioning, adds interactive Before/After preview,
+   sharpens glassmorphic stat cards, tightens bounding-box corner handles,
+   and replaces Logoipsum strip with clean monochrome marketplace marks.
+   ========================================================================== */
+
+#cf-hero-upgrade {
+  position: relative;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 132px 0 40px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #ffffff;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+#cf-hero-upgrade *,
+#cf-hero-upgrade *::before,
+#cf-hero-upgrade *::after {
+  box-sizing: border-box;
+}
+
+.cf-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 56px;
+  align-items: center;
+}
+
+/* ---------- Left Column ---------- */
+.cf-hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.cf-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  font-weight: 500;
+  color: #f4f4f5;
+}
+
+.cf-hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--token-fEFfBUW5P, #00ffb2);
+  box-shadow: 0 0 12px rgba(0, 255, 178, 0.8);
+  flex-shrink: 0;
+}
+
+.cf-hero-h1 {
+  margin: 0;
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+/* Tightened Photoshop/Figma selection bounding box with generous padding & crisp small handles */
+.cf-hero-bbox {
+  position: relative;
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 16px 6px;
+  border: 1.5px solid var(--token-fEFfBUW5P, #00ffb2);
+  color: var(--token-fEFfBUW5P, #00ffb2);
+  background: rgba(0, 255, 178, 0.06);
+  line-height: 1.05;
+}
+
+.cf-hero-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--token-fEFfBUW5P, #00ffb2);
+  background: #0e0e0e;
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.cf-hero-handle--tl { top: -4.5px; left: -4.5px; }
+.cf-hero-handle--tr { top: -4.5px; right: -4.5px; }
+.cf-hero-handle--bl { bottom: -4.5px; left: -4.5px; }
+.cf-hero-handle--br { bottom: -4.5px; right: -4.5px; }
+
+.cf-hero-sub {
+  margin: 0;
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.cf-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.cf-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cf-hero-btn--primary {
+  background: var(--token-fEFfBUW5P, #00ffb2);
+  color: #0e0e0e;
+  border: 1px solid var(--token-fEFfBUW5P, #00ffb2);
+}
+
+.cf-hero-btn--primary:hover {
+  background: #2bffbe;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(0, 255, 178, 0.28);
+}
+
+.cf-hero-btn--secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cf-hero-btn--secondary:hover {
+  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cf-hero-proof {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.56);
+  letter-spacing: 0.01em;
+}
+
+/* Balanced monochrome marketplace logo strip (zero clipping) */
+.cf-hero-logos-wrap {
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.cf-hero-logos-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  margin: 0 0 12px;
+}
+
+.cf-hero-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 28px;
+}
+
+.cf-hero-logo-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.2s ease;
+}
+
+.cf-hero-logo-item:hover {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ---------- Right Column: Interactive Before / After Product Preview ---------- */
+.cf-hero-right {
+  position: relative;
+  width: 100%;
+}
+
+.cf-hero-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #141416;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: ew-resize !important;
+}
+
+.cf-hero-preview-note {
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.cf-hero-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+}
+
+.cf-hero-after-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: inset(0 0 0 var(--cf-hero-split, 48%));
+  pointer-events: none;
+}
+
+.cf-hero-pill {
+  position: absolute;
+  top: 16px;
+  z-index: 4;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(15, 15, 15, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.cf-hero-pill--before { left: 16px; }
+.cf-hero-pill--after {
+  right: 16px;
+  color: var(--token-fEFfBUW5P, #00ffb2);
+  border-color: rgba(0, 255, 178, 0.35);
+}
+
+.cf-hero-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--cf-hero-split, 48%);
+  width: 2px;
+  background: rgba(255, 255, 255, 0.92);
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cf-hero-slider-handle {
+  position: absolute;
+  top: 50%;
+  left: var(--cf-hero-split, 48%);
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: rgba(15, 15, 15, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  cursor: ew-resize !important;
+  outline: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.cf-hero-slider-handle:hover,
+.cf-hero-slider-handle:focus-visible {
+  border-color: var(--token-fEFfBUW5P, #00ffb2);
+  color: var(--token-fEFfBUW5P, #00ffb2);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+/* Sharpened floating glassmorphic stat cards (high contrast over skin/hair edges) */
+.cf-hero-stat {
+  position: absolute;
+  z-index: 8;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(15, 15, 15, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.cf-hero-stat--top {
+  left: -26px;
+  bottom: 92px;
+}
+
+.cf-hero-stat--bottom {
+  right: -18px;
+  bottom: 24px;
+}
+
+.cf-hero-stat-num {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.cf-hero-stat--bottom .cf-hero-stat-num {
+  color: var(--token-fEFfBUW5P, #00ffb2);
+}
+
+.cf-hero-stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.74);
+  white-space: nowrap;
+}
+
+@media (max-width: 1199px) {
+  #cf-hero-upgrade {
+    padding: 128px 24px 36px;
+  }
+
+  .cf-hero-grid {
+    gap: 40px;
+  }
+
+  .cf-hero-stat--top { left: 14px; bottom: 86px; }
+  .cf-hero-stat--bottom { right: 14px; bottom: 18px; }
+}
+
+@media (max-width: 991px) {
+  .cf-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .cf-hero-preview {
+    max-width: 520px;
+    aspect-ratio: 4 / 4.2;
+  }
+
+  .cf-hero-logos {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  #cf-hero-upgrade {
+    padding: 120px 16px 28px;
+  }
+
+  .cf-hero-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cf-hero-stat {
+    padding: 10px 14px;
+  }
+
+  .cf-hero-stat-num {
+    font-size: 21px;
+  }
+}
