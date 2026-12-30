@@ -343,6 +343,13 @@
   box-shadow: 0 10px 26px rgba(0, 255, 178, 0.28);
 }
 
+.cf-ct-submit:disabled {
+  opacity: .7;
+  cursor: wait !important;
+  transform: none;
+  box-shadow: none;
+}
+
 .cf-ct-success {
   padding: 28px 20px;
   border-radius: 16px;

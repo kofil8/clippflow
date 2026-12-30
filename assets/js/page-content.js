@@ -299,12 +299,12 @@
       pricing +
       '<section class="cf-home-section cf-home-why" data-cf-reveal><div class="cf-section-heading"><p class="cf-eyebrow">Made for image-heavy teams</p><h2>Reliable quality, without the editing bottleneck.</h2></div><div class="cf-benefit-grid"><article><span>01</span><h3>Clear specifications</h3><p>Agree on a reference, output format, and image requirements before a batch begins.</p></article><article><span>02</span><h3>Careful detail work</h3><p>Edges, color, texture, and natural shadows receive the attention each image needs.</p></article><article><span>03</span><h3>Easy handoff</h3><p>Keep source files, instructions, and final exports organized for a smoother review.</p></article></div></section>' +
       '<section class="cf-home-section cf-home-faq" id="home-faq" data-cf-reveal><header class="cf-section-heading"><p class="cf-eyebrow">Good to know</p><h2>Questions before you get started?</h2></header><div class="cf-faq-list">' +
-        '<details><summary>How do I request the two free test edits?</summary><p>Email <a href="mailto:hello@clippflow.com?subject=Request%20for%202%20free%20test%20edits">hello@clippflow.com</a> with your brief and ask to confirm sample availability. The website form does not send requests or files.</p></details>' +
+        '<details><summary>How do I request the two free test edits?</summary><p>Send your brief through the <a href="/contact/?offer=2-free-edits">contact form</a>. Sample image files are previewed locally and must be emailed separately.</p></details>' +
         '<details><summary>Which file formats can I send?</summary><p>Common formats include JPG, PNG, WebP, TIFF, PSD, and RAW. Some formats can only be listed—not previewed—in your browser; confirm required delivery formats with your brief.</p></details>' +
         '<details><summary>What turnaround should I expect?</summary><p>Standard delivery is listed as 24–48 hours. Faster options depend on the batch and must be confirmed before work begins.</p></details>' +
         '<details><summary>Are revisions included?</summary><p>Revision scope depends on the service and brief. Confirm the review and revision terms in your quote before the work starts.</p></details>' +
-        '<details><summary>How are confidential files handled?</summary><p>NDA terms are available for enterprise orders. Agree on confidentiality and a file-transfer method before sending unreleased work; this website does not upload files.</p></details>' +
-        '<details><summary>How should I send a large batch?</summary><p>Discuss the volume and delivery cadence by email, then use a file-transfer method agreed with the team. The contact page only previews files locally in your browser.</p></details>' +
+        '<details><summary>How are confidential files handled?</summary><p>NDA terms are available for enterprise orders. Agree on confidentiality and a file-transfer method before sending unreleased work; the contact form sends your project details, not image files.</p></details>' +
+        '<details><summary>How should I send a large batch?</summary><p>Discuss the volume and delivery cadence by email, then use a file-transfer method agreed with the team. The contact page previews image files locally but does not attach them to your request.</p></details>' +
       '</div></section>' +
       '<section class="cf-home-cta" data-cf-reveal><p class="cf-eyebrow">Have images ready?</p><h2>Let’s plan your next image batch.</h2><p>Tell us what you are editing and how the final images need to look.</p><a class="cf-button cf-button--primary" href="/contact/">Discuss your project</a><a class="cf-home-cta-secondary" href="/pricing/">Compare all service rates</a></section>';
   }
@@ -367,8 +367,78 @@
     if (!app || app.querySelector(".cf-footer")) return;
     var footer = document.createElement("footer");
     footer.className = "cf-footer";
-    footer.innerHTML = '<div class="cf-footer-main"><div class="cf-footer-brand"><a href="/" class="cf-footer-logo">ClippFlow</a><p>We turn raw photos into studio-grade visuals.</p></div><div class="cf-footer-links"><div><h2>Explore</h2><a href="/services/">Services</a><a href="/pricing/">Pricing</a><a href="/projects/">Projects</a><a href="/blogs/">Editing guides</a></div><div><h2>Company</h2><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-and-conditions/">Terms &amp; Conditions</a></div></div></div><div class="cf-footer-bottom"><span>© ' + new Date().getFullYear() + ' ClippFlow</span><a href="#top">Back to top ↑</a></div>';
+    footer.innerHTML =
+      '<div class="cf-footer-main">' +
+        '<section class="cf-footer-brand" aria-labelledby="cf-footer-brand-title">' +
+          '<a href="/" class="cf-footer-logo" aria-label="ClippFlow home">' +
+            '<span class="cf-footer-logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="9" cy="9" r="2"></circle><path d="M21 15l-5-5L5 21"></path></svg></span>' +
+            '<span id="cf-footer-brand-title">ClippFlow</span>' +
+          '</a>' +
+          '<p class="cf-footer-tagline">Studio-grade e-commerce photo editing, delivered in 24 hours. Built for Shopify, Amazon, and DTC brands.</p>' +
+          '<nav class="cf-footer-social" aria-label="Social profiles">' +
+            '<a href="https://www.linkedin.com/company/clippflow/" target="_blank" rel="noopener noreferrer" aria-label="ClippFlow on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8A2.2 2.2 0 1 1 5 8.2a2.2 2.2 0 0 1 0-4.4ZM3.2 10h3.6v10.8H3.2zM9 10h3.4v1.5h.1a3.7 3.7 0 0 1 3.3-1.8c3.5 0 4.2 2.3 4.2 5.2v5.9h-3.6v-5.2c0-1.2 0-2.8-1.8-2.8s-2.1 1.3-2.1 2.7v5.3H9z"></path></svg></a>' +
+            '<a href="https://www.instagram.com/clippflow/" target="_blank" rel="noopener noreferrer" aria-label="ClippFlow on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.8" r="1" class="cf-footer-icon-fill"></circle></svg></a>' +
+            '<a href="https://www.behance.net/clippflow" target="_blank" rel="noopener noreferrer" aria-label="ClippFlow portfolio on Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h8a4 4 0 0 1 1.8 7.6A4.2 4.2 0 0 1 11 20H3zm3 2.5v3.7h4.2a1.9 1.9 0 0 0 0-3.7zm0 6.2v3.8h4.5a1.9 1.9 0 0 0 0-3.8zM15 7h6v2h-6zm3.1 3.4a4.9 4.9 0 0 1 5 5.2v.6h-7.3a2.4 2.4 0 0 0 2.4 2.1 2.7 2.7 0 0 0 2.3-1.2l2.2 1.1a5.3 5.3 0 0 1-4.7 2.4 5.1 5.1 0 0 1 .1-10.2zm-2.3 3.8h4.5a2.2 2.2 0 0 0-4.5 0z"></path></svg></a>' +
+          '</nav>' +
+          '<div class="cf-footer-trust" aria-label="Service assurances"><span><i aria-hidden="true"></i>NDA Protected</span><span><i aria-hidden="true"></i>24/7 Studio Support</span></div>' +
+        '</section>' +
+        '<nav class="cf-footer-column" aria-label="Photo editing services">' +
+          '<h2>SERVICES</h2>' +
+          '<a href="/services/#service-clipping-path">Clipping Path</a>' +
+          '<a href="/services/#service-background-removal">Background Removal</a>' +
+          '<a href="/services/#service-image-masking">Image Masking</a>' +
+          '<a href="/services/#service-shadow">Shadow Creation</a>' +
+          '<a href="/services/#service-ghost-mannequin">Ghost Mannequin</a>' +
+          '<a href="/services/#service-photo-retouching">Photo Retouching</a>' +
+          '<a href="/services/#service-color-change">Color Change</a>' +
+          '<a href="/services/#service-multi-clipping-path">Multi-Clipping Path</a>' +
+        '</nav>' +
+        '<nav class="cf-footer-column" aria-label="Company and resources">' +
+          '<h2>COMPANY</h2>' +
+          '<a href="/about/">About Us</a>' +
+          '<a href="/pricing/">Pricing</a>' +
+          '<a href="/projects/">Projects</a>' +
+          '<a href="/blogs/">Editing Guides</a>' +
+          '<a href="/contact/?offer=2-free-edits">Free Trial (2 Edits)</a>' +
+          '<a href="/contact/">Contact</a>' +
+        '</nav>' +
+        '<section class="cf-footer-contact" aria-labelledby="cf-footer-contact-title">' +
+          '<h2 id="cf-footer-contact-title">GET IN TOUCH</h2>' +
+          '<a class="cf-footer-email" href="mailto:hello@clippflow.com">hello@clippflow.com</a>' +
+          '<p class="cf-footer-response">Typical response within 24 hours</p>' +
+          '<form class="cf-footer-newsletter" data-cf-newsletter-form>' +
+            '<label class="cf-visually-hidden" for="cf-footer-email-input">Your email address</label>' +
+            '<input id="cf-footer-email-input" type="email" name="email" placeholder="Enter your email" autocomplete="email" required>' +
+            '<button type="submit" aria-label="Submit email for studio updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button>' +
+          '</form>' +
+          '<p class="cf-footer-newsletter-note">Editing tips &amp; studio updates. No spam.</p>' +
+          '<p class="cf-footer-newsletter-status" data-cf-newsletter-status role="status" aria-live="polite"></p>' +
+        '</section>' +
+      '</div>' +
+      '<div class="cf-footer-watermark" aria-hidden="true"><span>ClippFlow</span></div>' +
+      '<div class="cf-footer-bottom">' +
+        '<span class="cf-footer-copyright">© 2026 ClippFlow. All rights reserved.</span>' +
+        '<nav class="cf-footer-legal" aria-label="Legal information">' +
+          '<a href="/privacy-policy/">Privacy Policy</a><span aria-hidden="true">·</span>' +
+          '<a href="/terms-and-conditions/">Terms &amp; Conditions</a><span aria-hidden="true">·</span>' +
+          '<a href="/contact/?topic=nda-policy">NDA Policy</a>' +
+        '</nav>' +
+        '<div class="cf-footer-meta">' +
+          '<div class="cf-footer-payments" aria-label="Accepted payment methods"><span>VISA</span><span>Mastercard</span><span>PayPal</span><span>Stripe</span></div>' +
+          '<a class="cf-footer-top" href="#top">Back to top ↑</a>' +
+        '</div>' +
+      '</div>';
     app.appendChild(footer);
+
+    var newsletter = footer.querySelector("[data-cf-newsletter-form]");
+    if (newsletter) {
+      newsletter.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var status = footer.querySelector("[data-cf-newsletter-status]");
+        if (status) status.textContent = "Newsletter sign-up is not connected yet. Email us for studio updates.";
+        newsletter.reset();
+      });
+    }
   }
 
   function mount() {
