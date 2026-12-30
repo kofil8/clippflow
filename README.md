@@ -12,6 +12,8 @@ Each public URL is backed by an `index.html` in its matching directory, for exam
 
 Keep internal links on the trailing-slash URL format. The site does not need a client-side router or server rewrite rules; deploy it on a static host that serves directory index files.
 
+For Vercel, keep the project's Root Directory set to the repository root. `vercel.json` disables framework-specific build detection and publishes the repository root directly, where the site's `index.html`, assets, and route directories live.
+
 ## Local preview
 
 From the repository root, run:
